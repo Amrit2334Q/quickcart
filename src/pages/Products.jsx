@@ -9,7 +9,7 @@ import notfound from "../assets/notfound.json"
 import MobileFilter from '../components/MobileFilter'
 
 const Products = () => {
-  const { data, fetchAllProducts } = getData()
+  const { data } = getData()
   const [search, setSearch] = useState("")
   const [category, setCategory] = useState("All")
   const [brand, setBrand] = useState("All")
@@ -18,7 +18,6 @@ const Products = () => {
   const [openFilter, setOpenFilter] = useState(false)
 
   useEffect(() => {
-    fetchAllProducts()
     window.scrollTo(0,0)
   }, [])
 
@@ -26,7 +25,6 @@ const Products = () => {
     setCategory(e.target.value)
     setPage(1)
     setOpenFilter(false)
-
   }
   const handleBrandChange = (e) => {
     setBrand(e.target.value)
@@ -44,10 +42,8 @@ const Products = () => {
     (category === "All" || item.category === category) &&
     (brand === "All" || item.brand === brand) &&
     item.price >= priceRange[0] && item.price <= priceRange[1]
-
   )
   const dynamicPage = Math.ceil(filteredData?.length / 8)
-
 
   return (
     <div>
@@ -78,8 +74,6 @@ const Products = () => {
                 }
 
               </div>
-
-
             </>
           ) : (
             <div className='flex items-center justify-center h-[400px]'>

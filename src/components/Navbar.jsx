@@ -1,4 +1,3 @@
-import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/clerk-react'
 import { MapPin } from 'lucide-react'
 import React, { useState } from 'react'
 import { CgClose } from 'react-icons/cg'
@@ -41,23 +40,15 @@ const Navbar = ({location, getLocation, openDropdown, setOpenDropdown}) => {
                 {/* menu section */}
                 <nav className='flex gap-7 items-center'>
                     <ul className='md:flex gap-7 items-center text-xl font-semibold hidden'>
-                        <NavLink to={'/'} className={({ isActive }) => `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Home</li></NavLink>
-                        <NavLink to={"/products"} className={({ isActive }) => `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Products</li></NavLink>
-                        <NavLink to={"/about"} className={({ isActive }) => `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>About</li></NavLink>
-                        <NavLink to={"/contact"} className={({ isActive }) => `${isActive ? "border-b-3 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Contact</li></NavLink>
+                        <NavLink to={'/'} className={({ isActive }) => `${isActive ? "border-b-2 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Home</li></NavLink>
+                        <NavLink to={"/products"} className={({ isActive }) => `${isActive ? "border-b-2 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Products</li></NavLink>
+                        <NavLink to={"/about"} className={({ isActive }) => `${isActive ? "border-b-2 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>About</li></NavLink>
+                        <NavLink to={"/contact"} className={({ isActive }) => `${isActive ? "border-b-2 transition-all border-red-500" : "text-black"} cursor-pointer`}><li>Contact</li></NavLink>
                     </ul>
                     <Link to={'/cart'} className='relative'>
                         <IoCartOutline className='h-7 w-7' />
                         <span className='bg-red-500 px-2 rounded-full absolute -top-3 -right-3 text-white'>{cartItem.length}</span>
                     </Link>
-                    <div className='hidden md:block'>
-                        <SignedOut>
-                            <SignInButton className="bg-red-500 text-white px-3 py-1 rounded-md cursor-pointer"/>
-                        </SignedOut>
-                        <SignedIn>
-                            <UserButton />
-                        </SignedIn>
-                    </div>
                     {
                         openNav ? <HiMenuAlt3 onClick={()=>setOpenNav(false)} className='h-7 w-7 md:hidden'/>:<HiMenuAlt1 
                         onClick={()=>setOpenNav(true)}
